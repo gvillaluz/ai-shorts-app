@@ -34,12 +34,16 @@ class LocalSqliteStore implements ILocalStore {
     _db = await factory.openDatabase(
       dbPath,
       options: OpenDatabaseOptions(
-        version: 2,
+        version: 3,
         onUpgrade: (db, oldVersion, _) async {
           if (oldVersion < 2) {
             await db.execute(
               'ALTER TABLE offline_downloads ADD COLUMN movie_json TEXT',
             );
+          }
+          if (oldVersion < 3) {
+            await _cleanLegacyCredits(db, 'cached_movies');
+            await _cleanLegacyCredits(db, 'offline_downloads');
           }
         },
         onCreate: (db, _) async {
@@ -107,6 +111,29 @@ class LocalSqliteStore implements ILocalStore {
     );
   }
 
+  // v1 filled each missing field independently. v2 could copy these defaults
+  // into saved Movies. Leave new catalog data untouched after this upgrade.
+  Future<void> _cleanLegacyCredits(Database db, String table) async {
+    final rows = await db.query(table,
+        columns: ['rowid', 'movie_json'], where: 'movie_json IS NOT NULL');
+    for (final row in rows) {
+      final Object? data;
+      try {
+        data = jsonDecode(row['movie_json'] as String);
+      } on FormatException {
+        continue;
+      }
+      if (data is! Map<String, dynamic>) continue;
+      final creator = data['creatorCredit'] == 'Open AI Creator';
+      final license = data['licenseType'] == 'CC0 / Public Domain';
+      if (!creator && !license) continue;
+      if (creator) data.remove('creatorCredit');
+      if (license) data.remove('licenseType');
+      await db.update(table, {'movie_json': jsonEncode(data)},
+          where: 'rowid = ?', whereArgs: [row['rowid']]);
+    }
+  }
+
   // Older downloads only kept metadata in the replaceable catalog cache.
   Future<void> _recoverMovieMetadata() async {
     final missing = await _database.query(
@@ -128,14 +155,6 @@ class LocalSqliteStore implements ILocalStore {
         final data =
             jsonDecode(row['movie_json'] as String) as Map<String, dynamic>;
         if (!ids.contains(data['id'])) continue;
-        // Version 1 serialized these defaults when attribution fields were absent.
-        if (data['creatorCredit'] == 'Open AI Creator') {
-          data.remove('creatorCredit');
-        }
-        if (data['licenseType'] == 'CC0 / Public Domain' &&
-            (data['licenseUrl'] ?? '') == '') {
-          data.remove('licenseType');
-        }
         movie = MovieItem.fromJson(data);
       } on FormatException {
         continue;

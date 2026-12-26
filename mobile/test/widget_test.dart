@@ -277,12 +277,16 @@ Future<void> openOfflineCredits(
   WidgetTester tester, {
   MovieItem? cachedMovie,
   MovieItem? saveMovie,
+  bool browse = false,
 }) async {
-  tester.view.physicalSize = const Size(360, 800);
+  tester.view.physicalSize = browse
+      ? const Size(600, 900)
+      : const Size(360, 800);
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.resetPhysicalSize);
   addTearDown(tester.view.resetDevicePixelRatio);
   final downloads = FakeDownloadManager();
+  late List<MovieItem> movies;
   await tester.runAsync(() async {
     final dir = await Directory.systemTemp.createTemp('offline-credits');
     final store = LocalSqliteStore(
@@ -321,7 +325,16 @@ Future<void> openOfflineCredits(
         );
       }
       await store.close();
+      if (cachedMovie != null) {
+        // Reopen the fixture as a pre-fix v2 database with a legacy cache.
+        final db = await databaseFactoryFfi.openDatabase(
+          '${dir.path}/viewer.db',
+        );
+        await db.setVersion(2);
+        await db.close();
+      }
       await store.initialize();
+      movies = await store.listCachedMovies();
       for (final record in await store.listDownloadRecords()) {
         downloads.recordsByTargetId[record.targetId] = record;
       }
@@ -340,7 +353,27 @@ Future<void> openOfflineCredits(
         )
         ..catalog = await catalog.fetchCatalog()
         ..isBootstrapping = false;
+  if (browse) {
+    controller.catalog = CatalogData(
+      genres: [],
+      featuredSeries: [],
+      featuredMovies: [],
+      series: [],
+      movies: movies,
+      isOfflineSnapshot: true,
+    );
+  }
   await tester.pumpWidget(AiFlixApp(controller: controller));
+  if (browse) {
+    await tester.tap(find.text('Browse'));
+    await tester.pumpAndSettle();
+    final info = find.byTooltip('Info & License Credits');
+    await tester.drag(find.byType(ListView).first, const Offset(0, -320));
+    await tester.pumpAndSettle();
+    await tester.tap(info);
+    await tester.pumpAndSettle();
+    return;
+  }
   await tester.tap(find.text('Downloads'));
   await tester.pumpAndSettle();
   expect(find.text('Tears of Steel'), findsOneWidget);
@@ -394,22 +427,44 @@ void main() {
     expect(find.text('Unavailable offline'), findsNWidgets(3));
   });
 
-  testWidgets('Legacy default values are not verified attribution', (
-    tester,
-  ) async {
-    await openOfflineCredits(
+  for (final tab in ['Browse', 'Downloads']) {
+    testWidgets('$tab keeps the CC BY URL without legacy attribution', (
       tester,
-      cachedMovie: MovieItem.fromJson({
-        ...trialMovie.toJson(),
-        'creatorCredit': 'Open AI Creator',
-        'licenseType': 'CC0 / Public Domain',
-        'licenseUrl': '',
-      }),
-    );
-    expect(find.text('Open AI Creator'), findsNothing);
-    expect(find.text('CC0 / Public Domain'), findsNothing);
-    expect(find.text('https://mango.blender.org/about/'), findsOneWidget);
-  });
+    ) async {
+      await openOfflineCredits(
+        tester,
+        browse: tab == 'Browse',
+        cachedMovie: MovieItem.fromJson({
+          ...trialMovie.toJson(),
+          'creatorCredit': 'Open AI Creator',
+          'licenseType': 'CC0 / Public Domain',
+        }),
+      );
+      expect(find.text('Open AI Creator'), findsNothing);
+      expect(find.text('CC0 / Public Domain'), findsNothing);
+      expect(
+        find.text('https://creativecommons.org/licenses/by/3.0/'),
+        findsOneWidget,
+      );
+      expect(find.text('https://mango.blender.org/about/'), findsOneWidget);
+    });
+  }
+
+  testWidgets(
+    'Newly saved catalog credits survive even when matching old defaults',
+    (tester) async {
+      await openOfflineCredits(
+        tester,
+        saveMovie: MovieItem.fromJson({
+          ...trialMovie.toJson(),
+          'licenseType': 'CC0 / Public Domain',
+          'licenseUrl': 'https://creativecommons.org/publicdomain/zero/1.0/',
+        }),
+      );
+      expect(find.text('CC0 / Public Domain'), findsOneWidget);
+      expect(find.textContaining('Blender Foundation'), findsOneWidget);
+    },
+  );
 
   testWidgets('Legacy Movie remains playable and labels missing credits', (
     tester,

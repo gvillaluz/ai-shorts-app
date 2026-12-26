@@ -19,6 +19,17 @@ class CreditsInfoSheet extends StatelessWidget {
     required this.attribution,
   });
 
+  static Future<void> showMovie(BuildContext context, MovieItem movie) {
+    return show(
+      context,
+      title: movie.title,
+      synopsis: movie.synopsis,
+      genres: movie.genres,
+      releaseYear: movie.releaseYear,
+      attribution: movie.attribution,
+    );
+  }
+
   static Future<void> show(
     BuildContext context, {
     required String title,

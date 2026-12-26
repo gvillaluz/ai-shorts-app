@@ -4,7 +4,24 @@
 
 Physical vivo V2529, Android 16.0, installed AIFlix `com.aiflix.app.aiflix` 1.0.0+1 (updated 11:12:36). The installed APK's source commit was unverified. API revision `5c7abd9` used a private copy of the prepared trial SQLite database and the existing trial1 media from [catalog review](catalog-review.md). No seed, ingestion, reinstall or data reset.
 
-## Viewer checks
+## Review retest on an identified build
+
+The regular package automatically plays the saved copy. To exercise network streaming without deleting it, I installed a temporary second debug package, `com.aiflix.app.aiflix.trialf2fa5af`. Only the Android application ID changed in the build copy. Its Flutter source matches `8b266ff` (the amendment after building changed only test encoding). APK SHA-256 was `3a79d4ce7ab92a6a9b754e90840057fa2847d53510b57bdcb4a747806eddbcce`. I used a private database copy, the original trial media and phone 8787 → host 18787.
+
+At 12:55:07 I selected the featured Movie from Browse. The player showed 16:9 CINEMA and Download Movie Offline. The landscape opening matched the reference near 00:17.2. I paused on the English robotics cue at 00:29, verified the clock stayed there and exited the player. The relaunch helper timed out, but a fresh snapshot confirmed the app was on For You. I selected Browse and reopened the Movie at 12:56:38. The clock read 00:47 about 18 seconds later, consistent with the paused position. I did not capture the resume banner.
+
+Playback ran to the end without seeking. At 13:08:34 the player showed 12:14 / 12:14 and 100%. I matched the upper 30 rows of 96 × 40 grayscale thumbnails after excluding the letterbox bars, using the nearest visual match within ten seconds of each expected time. These sampled positions cannot establish continuous sound or rule out dropped frames.
+
+| Approximate matched positions | Observations |
+| --- | --- |
+| 01:25.5, 02:37.5, 03:55.4, 05:05.2 | The story continued after relaunch. English captions appeared during dialogue. |
+| 06:20.4, 06:41.2, 07:50.2, 08:37.4, 09:20.3 | Replay, action, bridge resolution and office exchange in source order |
+| 10:04.2, 10:33.2, 11:05.2, 11:38.3 | Music, production, scrolling names and funding credits |
+| 11:58.2, 12:07.2 | Man seated among robot parts before the fade to black |
+
+At 13:09 I uninstalled only the temporary package, removed the temporary mapping and stopped the API. The reverse list was empty and neither trial port had a listener. The regular package retained its saved Movie. Dialogue clarity and lip sync still need a listener.
+
+## Original viewer checks
 
 Times below are Movie positions unless marked as wall time. The reference is the 12:14.167 source, including credits and final footage. Catalog review previously matched all 17,620 output video packets to the source and all 76 English cue intervals to the SRT.
 

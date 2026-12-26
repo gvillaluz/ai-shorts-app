@@ -66,6 +66,33 @@ class OfflineDownloadRecord {
     );
   }
 
+  MovieItem get offlineMovie {
+    return savedMovie ??
+        MovieItem(
+          id: targetId,
+          slug: targetId,
+          title: title,
+          synopsis: 'Saved offline inside AIFlix.',
+          genres: const ['Offline'],
+          releaseYear: 0,
+          durationSeconds: durationSeconds,
+          posterUrl: '',
+          backdropUrl: '',
+          localPosterPath: localPosterPath,
+          hasSubtitles: localSubtitlePath != null,
+          width: 1920,
+          height: 1080,
+          sizeBytes: totalBytes,
+          featured: false,
+          attribution: const AttributionInfo(
+            licenseType: '',
+            licenseUrl: '',
+            creatorCredit: '',
+            sourceUrl: '',
+          ),
+        );
+  }
+
   double get progress {
     if (state == DownloadState.completed) return 1.0;
     if (totalBytes <= 0) return 0.0;

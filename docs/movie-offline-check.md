@@ -2,9 +2,17 @@
 
 [Issue #5](https://github.com/gvillaluz/ai-shorts-app/issues/5) · 2026-12-26 · Times in UTC+08:00
 
-**Partial pass.** The saved Movie and attribution worked after a cold start with the service stopped and the port mapping removed. At the user's request Wi-Fi stayed on for wireless debugging. A fully disconnected launch remains untested. The device session supplied images and text only, so dialogue clarity and lip sync still require a listener.
+**Partial pass.** The saved Movie and attribution worked after a cold start with the service stopped and the port mapping removed. The revised trial requires Wi-Fi to stay on for wireless debugging while the API is stopped. Full disconnection is untested and outside scope. The device session supplied images and text only, so dialogue clarity and lip sync still require a listener.
 
-## Physical vivo V2529, Android 16.0
+## Review retest on V2529, Android 16
+
+At 12:51–12:54 I installed the regular debug APK over the existing package. Its app source matches `8b266ff` (the final amendment corrected only test file encoding). SHA-256 was `a95d6eb44b53a397cf0ef5694a85ac8b3e4a1c60c6aa2496615ad00bcfa11196`. I stopped the trial API before relaunch, confirmed no listener on 18787 and an empty reverse list, and kept Wi-Fi on.
+
+- Downloads showed the existing 349.3 MB Movie ready offline, Wi-Fi Only and both previous Continue Watching entries. No new download was needed.
+- Info & Credits showed the same Blender Foundation attribution, conversion notice and both complete URLs recorded below.
+- Play Offline opened the rocket sequence in landscape with black bars. The player showed OFFLINE PLAYBACK and English dialogue at 00:25. After seeking to 12:01 it reached 12:14 / 12:14 and 100%. This was a playback spot check. The longer ending comparison below belongs to the first run.
+
+## Original run on physical vivo V2529, Android 16.0
 
 I installed the debug APK over the existing AIFlix package (`com.aiflix.app.aiflix`) without clearing data. I ran the API on port 18787 using a temporary copy of the isolated SQLite database and the existing trial media. No seed or ingestion ran.
 
@@ -33,7 +41,7 @@ I compared 15 nonblack screen samples to the source-matched trial MP4 from 08:30
 
 ## Cleanup
 
-At 12:38–12:39 Downloads still showed the new Movie ready offline alongside the original watch history. I left the saved copy in place. Settings confirmed the unchanged URL `http://127.0.0.1:8787`, Wi-Fi Only and default captions enabled. Connectivity stayed unchanged. The reverse list was empty again and port 18787 had no listener. No new substantial defect surfaced. Keep #5 open for audio and full network isolation.
+At 12:38–12:39 Downloads still showed the new Movie ready offline alongside the original watch history. I left the saved copy in place. Settings confirmed the unchanged URL `http://127.0.0.1:8787`, Wi-Fi Only and default captions enabled. Connectivity stayed unchanged. The reverse list was empty again and port 18787 had no listener. No new substantial defect surfaced. Keep #5 open for dialogue clarity and lip sync.
 
 ## Host checks
 

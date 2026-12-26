@@ -21,7 +21,7 @@ All five series skip scenes. Each fourth excerpt ends before the original featur
 
 [Tears of Steel](https://mango.blender.org/about/) is a standalone English-language science fiction drama by Blender Foundation. There is one film and no episode sequence. The [official release](https://mango.blender.org/download/) provides the 720p MOV and English SRT used by the [trial manifest](../tools/curator/manifests/tears-of-steel.json). The film is distributed under [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/), permitting adaptation and redistribution, including hosting, streaming and offline copies. Retain the full credits, creator, source, license link and notice of changes. The [V2529 cold start](movie-offline-check.md) showed the full attribution in Downloads with the API stopped and Wi-Fi on. Older downloads without recoverable credits now label missing information.
 
-The isolated trial kept the breakup, replay, resolution, credits and final footage in original order. The source and output H.264 packet hashes matched across all 17,620 frames (1280 × 534, 734.167 seconds). MP3 dialogue audio was converted to AAC (734.093 seconds). All 76 WebVTT intervals matched the SRT. Stream and download tickets each served the first and last 128 bytes with HTTP 206. See the [final trial report](movie-trial-report.md) for playback results and the remaining audio and network checks.
+The isolated trial kept the breakup, replay, resolution, credits and final footage in original order. The source and output H.264 packet hashes matched across all 17,620 frames (1280 × 534, 734.167 seconds). MP3 dialogue audio was converted to AAC (734.093 seconds). All 76 WebVTT intervals matched the SRT. Stream and download tickets each served the first and last 128 bytes with HTTP 206. See the [final trial report](movie-trial-report.md) for playback results and the remaining audio checks.
 
 ### Resume the isolated trial
 
@@ -48,4 +48,4 @@ Invoke-RestMethod "$env:API_BASE_URL/v1/catalog"
 npm --prefix tools/curator run ingest -- --manifest manifests/tears-of-steel.json
 ```
 
-For the tested app URL `http://127.0.0.1:8787`, map phone port 8787 to host port 18787. Remove the temporary mapping and stop the API before the offline cold start. Restore previous settings after testing. Stop the trial with `Stop-Process -Id $server.Id`. Do not run the sample seed command.
+For the tested app URL `http://127.0.0.1:8787`, map phone port 8787 to host port 18787. Keep Wi-Fi on, remove the temporary mapping and stop the API before the offline cold start. Restore previous settings after testing. Stop the trial with `Stop-Process -Id $server.Id`. Do not run the sample seed command.
