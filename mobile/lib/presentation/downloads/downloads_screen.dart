@@ -16,40 +16,13 @@ class DownloadsScreen extends StatelessWidget {
 
   const DownloadsScreen({super.key, required this.controller});
 
-  MovieItem _offlineMovie(OfflineDownloadRecord rec) {
-    return rec.savedMovie ??
-        MovieItem(
-          id: rec.targetId,
-          slug: rec.targetId,
-          title: rec.title,
-          synopsis: 'Saved offline inside AIFlix.',
-          genres: const ['Offline'],
-          releaseYear: 0,
-          durationSeconds: rec.durationSeconds,
-          posterUrl: '',
-          backdropUrl: '',
-          localPosterPath: rec.localPosterPath,
-          hasSubtitles: rec.localSubtitlePath != null,
-          width: 1920,
-          height: 1080,
-          sizeBytes: rec.totalBytes,
-          featured: false,
-          attribution: const AttributionInfo(
-            licenseType: '',
-            licenseUrl: '',
-            creatorCredit: '',
-            sourceUrl: '',
-          ),
-        );
-  }
-
   Future<void> _playDownloadedRecord(
     BuildContext context,
     OfflineDownloadRecord rec,
   ) async {
     try {
       if (rec.targetKind == MediaTargetKind.movie) {
-        final match = _offlineMovie(rec);
+        final match = rec.offlineMovie;
         await Navigator.of(context).push(
           MaterialPageRoute<void>(
             builder: (_) =>
@@ -402,17 +375,8 @@ class DownloadsScreen extends StatelessWidget {
                       ),
                       if (rec.isReadyOffline && rec.targetKind == MediaTargetKind.movie)
                         TextButton(
-                          onPressed: () async {
-                            final movie = _offlineMovie(rec);
-                            await CreditsInfoSheet.show(
-                              context,
-                              title: movie.title,
-                              synopsis: movie.synopsis,
-                              genres: movie.genres,
-                              releaseYear: movie.releaseYear,
-                              attribution: movie.attribution,
-                            );
-                          },
+                          onPressed: () =>
+                              CreditsInfoSheet.showMovie(context, rec.offlineMovie),
                           child: const Text('Info & Credits'),
                         ),
                       if (rec.state == DownloadState.downloading ||

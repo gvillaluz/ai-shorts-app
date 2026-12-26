@@ -433,14 +433,7 @@ class _MovieWatchScreenState extends State<MovieWatchScreen> {
                             ),
                             IconButton(
                               tooltip: 'Info & Credits',
-                              onPressed: () => CreditsInfoSheet.show(
-                                context,
-                                title: movie.title,
-                                synopsis: movie.synopsis,
-                                genres: movie.genres,
-                                releaseYear: movie.releaseYear,
-                                attribution: movie.attribution,
-                              ),
+                              onPressed: () => CreditsInfoSheet.showMovie(context, movie),
                               icon: const Icon(Icons.info_outline_rounded,
                                   color: Colors.white),
                             ),
