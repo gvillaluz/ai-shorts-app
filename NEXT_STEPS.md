@@ -4,9 +4,10 @@ Read [HANDOFF.md](HANDOFF.md) for the local setup and test catalog limitations.
 
 ## First priority — verify the complete film on V2529
 
-1. Resume the [isolated Tears of Steel trial](docs/catalog-review.md). The six sample sources remain on hold pending permission. Preserve the sample library.
-2. Reconnect V2529. Wireless ADB dropped during testing. Check framing, dialogue, caption sync, the ending and credits. Verify attribution survives an offline cold start.
-3. Expand only after verifying the first title. No launch catalog size has been agreed.
+1. Keep [the Movie trial](docs/movie-trial-report.md) open. Signed delivery passed. The saved Movie, credits and ending worked with the API stopped and Wi-Fi on.
+2. Have a listener verify dialogue and lip sync on V2529 during streaming and saved playback at 00:23, 06:23 and 08:38. Check the full stream on the identified build. Only its opening was streamed during the offline trial.
+3. A fully disconnected cold start remains untested. With the user's agreement, repeat the Downloads check with all network access unavailable and the API stopped. Restore prior settings afterward.
+4. Defer expansion until verification is complete. Preserve the [six sample works](docs/catalog-review.md#existing-samples) on hold pending permission. No launch catalog size has been agreed.
 
 ## Verification before release
 
