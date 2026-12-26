@@ -34,7 +34,14 @@ class LocalSqliteStore implements ILocalStore {
     _db = await factory.openDatabase(
       dbPath,
       options: OpenDatabaseOptions(
-        version: 1,
+        version: 2,
+        onUpgrade: (db, oldVersion, _) async {
+          if (oldVersion < 2) {
+            await db.execute(
+              'ALTER TABLE offline_downloads ADD COLUMN movie_json TEXT',
+            );
+          }
+        },
         onCreate: (db, _) async {
           await db.execute('''
             CREATE TABLE cached_series (
@@ -78,6 +85,7 @@ class LocalSqliteStore implements ILocalStore {
               downloaded_bytes INTEGER NOT NULL,
               state TEXT NOT NULL,
               local_video_path TEXT NOT NULL,
+              movie_json TEXT,
               local_poster_path TEXT,
               local_subtitle_path TEXT,
               error_message TEXT,
@@ -88,6 +96,8 @@ class LocalSqliteStore implements ILocalStore {
       ),
     );
 
+    await _recoverMovieMetadata();
+
     // Transition any interrupted active downloads from a prior app session to paused
     await _database.update(
       'offline_downloads',
@@ -95,6 +105,51 @@ class LocalSqliteStore implements ILocalStore {
       where: 'state IN (?, ?)',
       whereArgs: [DownloadState.downloading.name, DownloadState.queued.name],
     );
+  }
+
+  // Older downloads only kept metadata in the replaceable catalog cache.
+  Future<void> _recoverMovieMetadata() async {
+    final missing = await _database.query(
+      'offline_downloads',
+      columns: ['target_id'],
+      where: 'target_kind = ? AND movie_json IS NULL',
+      whereArgs: [MediaTargetKind.movie.name],
+    );
+    if (missing.isEmpty) return;
+    final ids = missing.map((row) => row['target_id']).toSet();
+    final cached = await _database.query(
+      'cached_movies',
+      orderBy: 'updated_at DESC',
+    );
+    for (final row in cached) {
+      if (ids.isEmpty) break;
+      final MovieItem movie;
+      try {
+        final data =
+            jsonDecode(row['movie_json'] as String) as Map<String, dynamic>;
+        if (!ids.contains(data['id'])) continue;
+        // Version 1 serialized these defaults when attribution fields were absent.
+        if (data['creatorCredit'] == 'Open AI Creator') {
+          data.remove('creatorCredit');
+        }
+        if (data['licenseType'] == 'CC0 / Public Domain' &&
+            (data['licenseUrl'] ?? '') == '') {
+          data.remove('licenseType');
+        }
+        movie = MovieItem.fromJson(data);
+      } on FormatException {
+        continue;
+      } on TypeError {
+        continue;
+      }
+      ids.remove(movie.id);
+      await _database.update(
+        'offline_downloads',
+        {'movie_json': jsonEncode(movie.toJson())},
+        where: 'target_id = ?',
+        whereArgs: [movie.id],
+      );
+    }
   }
 
   @override
@@ -243,6 +298,9 @@ class LocalSqliteStore implements ILocalStore {
         'downloaded_bytes': record.downloadedBytes,
         'state': record.state.name,
         'local_video_path': record.localVideoPath,
+        'movie_json': record.savedMovie == null
+            ? null
+            : jsonEncode(record.savedMovie!.toJson()),
         'local_poster_path': record.localPosterPath,
         'local_subtitle_path': record.localSubtitlePath,
         'error_message': record.errorMessage,
@@ -314,7 +372,11 @@ class LocalSqliteStore implements ILocalStore {
       orElse: () => DownloadState.paused,
     );
 
+    final movieJson = row['movie_json'] as String?;
     return OfflineDownloadRecord(
+      savedMovie: movieJson == null
+          ? null
+          : MovieItem.fromJson(jsonDecode(movieJson) as Map<String, dynamic>),
       targetId: row['target_id'] as String,
       targetKind:
           kindStr == 'movie' ? MediaTargetKind.movie : MediaTargetKind.episode,

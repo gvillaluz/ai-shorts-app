@@ -191,18 +191,10 @@ class OfflineDownloadManager extends ChangeNotifier implements IDownloadManager 
 
     _assetMeta[movie.id] = _QueuedAssetMeta(posterUrl: movie.posterUrl);
 
-    final record = OfflineDownloadRecord(
-      targetId: movie.id,
-      targetKind: MediaTargetKind.movie,
-      title: movie.title,
-      durationSeconds: movie.durationSeconds,
-      totalBytes: movie.sizeBytes,
-      downloadedBytes: existing?.downloadedBytes ?? 0,
-      state: DownloadState.queued,
-      localVideoPath: existing?.localVideoPath ?? _videoPathFor(movie.id),
-      localPosterPath: existing?.localPosterPath,
-      localSubtitlePath: existing?.localSubtitlePath,
-      updatedAt: DateTime.now().toUtc(),
+    final record = OfflineDownloadRecord.queuedMovie(
+      movie,
+      existing?.localVideoPath ?? _videoPathFor(movie.id),
+      existing: existing,
     );
 
     await _saveAndNotify(record);
