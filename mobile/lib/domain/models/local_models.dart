@@ -20,6 +20,7 @@ class OfflineDownloadRecord {
   final int downloadedBytes;
   final DownloadState state;
   final String localVideoPath;
+  final MovieItem? savedMovie;
   final String? localPosterPath;
   final String? localSubtitlePath;
   final String? errorMessage;
@@ -37,11 +38,60 @@ class OfflineDownloadRecord {
     required this.downloadedBytes,
     required this.state,
     required this.localVideoPath,
+    this.savedMovie,
     this.localPosterPath,
     this.localSubtitlePath,
     this.errorMessage,
     required this.updatedAt,
   });
+
+  factory OfflineDownloadRecord.queuedMovie(
+    MovieItem movie,
+    String videoPath, {
+    OfflineDownloadRecord? existing,
+  }) {
+    return OfflineDownloadRecord(
+      savedMovie: movie,
+      targetId: movie.id,
+      targetKind: MediaTargetKind.movie,
+      title: movie.title,
+      durationSeconds: movie.durationSeconds,
+      totalBytes: movie.sizeBytes,
+      downloadedBytes: existing?.downloadedBytes ?? 0,
+      state: DownloadState.queued,
+      localVideoPath: videoPath,
+      localPosterPath: existing?.localPosterPath,
+      localSubtitlePath: existing?.localSubtitlePath,
+      updatedAt: DateTime.now().toUtc(),
+    );
+  }
+
+  MovieItem get offlineMovie {
+    return savedMovie ??
+        MovieItem(
+          id: targetId,
+          slug: targetId,
+          title: title,
+          synopsis: 'Saved offline inside AIFlix.',
+          genres: const ['Offline'],
+          releaseYear: 0,
+          durationSeconds: durationSeconds,
+          posterUrl: '',
+          backdropUrl: '',
+          localPosterPath: localPosterPath,
+          hasSubtitles: localSubtitlePath != null,
+          width: 1920,
+          height: 1080,
+          sizeBytes: totalBytes,
+          featured: false,
+          attribution: const AttributionInfo(
+            licenseType: '',
+            licenseUrl: '',
+            creatorCredit: '',
+            sourceUrl: '',
+          ),
+        );
+  }
 
   double get progress {
     if (state == DownloadState.completed) return 1.0;
@@ -72,6 +122,7 @@ class OfflineDownloadRecord {
       downloadedBytes: downloadedBytes ?? this.downloadedBytes,
       state: state ?? this.state,
       localVideoPath: localVideoPath,
+      savedMovie: savedMovie,
       localPosterPath: localPosterPath ?? this.localPosterPath,
       localSubtitlePath: localSubtitlePath ?? this.localSubtitlePath,
       errorMessage: errorMessage,

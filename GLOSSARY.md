@@ -19,7 +19,7 @@ A single numbered, vertical-format (9:16) chapter belonging to a **Series**.
 _Avoid_: Short, clip, reel, part
 
 **Movie**:
-A standalone, landscape-format (16:9) AI film watched as a single continuous title rather than divided into **Episodes**.
+A standalone AI film watched as one continuous title. The 16:9 landscape viewport preserves the source aspect ratio, adding bars as needed without cropping or stretching.
 _Avoid_: Long short, feature clip, landscape video
 
 ### Roles & Delivery

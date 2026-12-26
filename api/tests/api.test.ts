@@ -243,6 +243,13 @@ describe('AIFlix Hono Catalog & Media Signing API', () => {
     });
     expect(rangeRes.status).toBe(206);
     expect(rangeRes.headers.get('Content-Range')).toBe(`bytes 10-15/${sampleBytes.length}`);
+    const tail = await app.request(ticket1.videoUrl, { headers: { Range: 'bytes=-5' } });
+    expect(tail.status).toBe(206);
+    expect(Buffer.from(await tail.arrayBuffer())).toEqual(sampleBytes.subarray(-5));
+    for (const range of ['bytes=-0', 'bytes=-', 'bytes=1.5-4']) {
+      const invalid = await app.request(ticket1.videoUrl, { headers: { Range: range } });
+      expect(invalid.status).toBe(416);
+    }
     expect(await rangeRes.text()).toBe('ABCDEF');
 
     // Issue ticket #2 (reaches daily limit of 2)

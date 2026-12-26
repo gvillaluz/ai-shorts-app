@@ -2,7 +2,7 @@
 
 Start with [the session handoff](HANDOFF.md) and [next steps](NEXT_STEPS.md). The current catalog contains test excerpts.
 
-A **100% free, ad-free, zero-login** mobile streaming app for complete episodic AI **Series** (`9:16` vertical) and standalone AI **Movies** (`16:9` widescreen) with private in-app **Offline Downloads**.
+A **100% free, ad-free, zero-login** mobile streaming app for complete episodic AI **Series** (`9:16` vertical) and standalone AI **Movies** (`16:9` landscape viewport, original source aspect ratio preserved) with private in-app **Offline Downloads**.
 
 - **Domain Glossary**: [GLOSSARY.md](./GLOSSARY.md)
 - **Architectural Decision Records**:

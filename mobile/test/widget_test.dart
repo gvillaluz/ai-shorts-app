@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:aiflix/app.dart';
 import 'package:aiflix/data/local_sqlite_store.dart';
 import 'package:aiflix/domain/interfaces/i_catalog_repository.dart';
@@ -7,7 +9,6 @@ import 'package:aiflix/domain/interfaces/i_settings_repository.dart';
 import 'package:aiflix/domain/models/catalog_models.dart';
 import 'package:aiflix/domain/models/local_models.dart';
 import 'package:aiflix/presentation/state/app_controller.dart';
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
@@ -261,8 +262,218 @@ class FakeDownloadManager extends ChangeNotifier implements IDownloadManager {
   Future<void> deleteAllDownloads() async {}
 }
 
+final trialMovie = MovieItem.fromJson({
+  'id': 'tos',
+  'slug': 'tears-of-steel',
+  'title': 'Tears of Steel',
+  'releaseYear': 2012,
+  'creatorCredit': 'Tears of Steel © Blender Foundation | www.tearsofsteel.org',
+  'licenseType': 'CC BY 3.0 (transcoded, English SRT converted to WebVTT)',
+  'licenseUrl': 'https://creativecommons.org/licenses/by/3.0/',
+  'sourceUrl': 'https://mango.blender.org/about/',
+});
+
+Future<void> openOfflineCredits(
+  WidgetTester tester, {
+  MovieItem? cachedMovie,
+  MovieItem? saveMovie,
+  bool browse = false,
+}) async {
+  tester.view.physicalSize = browse
+      ? const Size(600, 900)
+      : const Size(360, 800);
+  tester.view.devicePixelRatio = 1;
+  addTearDown(tester.view.resetPhysicalSize);
+  addTearDown(tester.view.resetDevicePixelRatio);
+  final downloads = FakeDownloadManager();
+  late List<MovieItem> movies;
+  await tester.runAsync(() async {
+    final dir = await Directory.systemTemp.createTemp('offline-credits');
+    final store = LocalSqliteStore(
+      customDatabaseFactory: databaseFactoryFfi,
+      customDatabasePath: '${dir.path}/viewer.db',
+    );
+    try {
+      await store.initialize();
+      if (cachedMovie != null) await store.cacheMovie(cachedMovie);
+      final videoPath = '${dir.path}/tos.mp4';
+      final record = saveMovie != null
+          ? OfflineDownloadRecord.queuedMovie(saveMovie, videoPath)
+          : OfflineDownloadRecord(
+              targetId: 'tos',
+              targetKind: MediaTargetKind.movie,
+              title: 'Tears of Steel',
+              durationSeconds: 734,
+              totalBytes: 366236402,
+              downloadedBytes: 0,
+              state: DownloadState.queued,
+              localVideoPath: videoPath,
+              updatedAt: DateTime.utc(2026),
+            );
+      await store.upsertDownloadRecord(
+        record.copyWith(
+          downloadedBytes: 366236402,
+          state: DownloadState.completed,
+        ),
+      );
+      if (saveMovie != null) {
+        await store.cacheMovie(
+          MovieItem.fromJson({
+            ...FakeCatalogRepo.sampleMovie.toJson(),
+            'slug': saveMovie.slug,
+          }),
+        );
+      }
+      await store.close();
+      if (cachedMovie != null) {
+        // Reopen the fixture as a pre-fix v2 database with a legacy cache.
+        final db = await databaseFactoryFfi.openDatabase(
+          '${dir.path}/viewer.db',
+        );
+        await db.setVersion(2);
+        await db.close();
+      }
+      await store.initialize();
+      movies = await store.listCachedMovies();
+      for (final record in await store.listDownloadRecords()) {
+        downloads.recordsByTargetId[record.targetId] = record;
+      }
+    } finally {
+      await store.close();
+      await dir.delete(recursive: true);
+    }
+  });
+  final catalog = FakeCatalogRepo();
+  final controller =
+      AppController(
+          catalogRepository: catalog,
+          localStore: InMemoryLocalStore(),
+          downloadManager: downloads,
+          settingsRepository: FakeSettingsRepo(),
+        )
+        ..catalog = await catalog.fetchCatalog()
+        ..isBootstrapping = false;
+  if (browse) {
+    controller.catalog = CatalogData(
+      genres: [],
+      featuredSeries: [],
+      featuredMovies: [],
+      series: [],
+      movies: movies,
+      isOfflineSnapshot: true,
+    );
+  }
+  await tester.pumpWidget(AiFlixApp(controller: controller));
+  if (browse) {
+    await tester.tap(find.text('Browse'));
+    await tester.pumpAndSettle();
+    final info = find.byTooltip('Info & License Credits');
+    await tester.drag(find.byType(ListView).first, const Offset(0, -320));
+    await tester.pumpAndSettle();
+    await tester.tap(info);
+    await tester.pumpAndSettle();
+    return;
+  }
+  await tester.tap(find.text('Downloads'));
+  await tester.pumpAndSettle();
+  expect(find.text('Tears of Steel'), findsOneWidget);
+  expect(find.byTooltip('Play Offline'), findsOneWidget);
+  await tester.tap(find.text('Info & Credits'));
+  await tester.pumpAndSettle();
+}
+
 void main() {
   sqfliteFfiInit();
+
+  testWidgets('Saved Movie credits survive catalog replacement and restart', (
+    tester,
+  ) async {
+    await openOfflineCredits(tester, saveMovie: trialMovie);
+    expect(find.textContaining('Blender Foundation'), findsOneWidget);
+    expect(find.text('https://mango.blender.org/about/'), findsOneWidget);
+    expect(
+      find.text('https://creativecommons.org/licenses/by/3.0/'),
+      findsOneWidget,
+    );
+    expect(
+      find.text('CC BY 3.0 (transcoded, English SRT converted to WebVTT)'),
+      findsOneWidget,
+    );
+  });
+
+  testWidgets('Legacy Movie recovers cached attribution by Movie ID', (
+    tester,
+  ) async {
+    await openOfflineCredits(tester, cachedMovie: trialMovie);
+    expect(find.textContaining('Blender Foundation'), findsOneWidget);
+    expect(find.text('https://mango.blender.org/about/'), findsOneWidget);
+  });
+
+  testWidgets('Incomplete cached credits never imply a creator or license', (
+    tester,
+  ) async {
+    await openOfflineCredits(
+      tester,
+      cachedMovie: MovieItem.fromJson({
+        ...trialMovie.toJson(),
+        'creatorCredit': null,
+        'licenseType': null,
+        'licenseUrl': '',
+      }),
+    );
+    expect(find.text('https://mango.blender.org/about/'), findsOneWidget);
+    expect(find.text('Open AI Creator'), findsNothing);
+    expect(find.text('CC0 / Public Domain'), findsNothing);
+    expect(find.text('Unavailable offline'), findsNWidgets(3));
+  });
+
+  for (final tab in ['Browse', 'Downloads']) {
+    testWidgets('$tab keeps the CC BY URL without legacy attribution', (
+      tester,
+    ) async {
+      await openOfflineCredits(
+        tester,
+        browse: tab == 'Browse',
+        cachedMovie: MovieItem.fromJson({
+          ...trialMovie.toJson(),
+          'creatorCredit': 'Open AI Creator',
+          'licenseType': 'CC0 / Public Domain',
+        }),
+      );
+      expect(find.text('Open AI Creator'), findsNothing);
+      expect(find.text('CC0 / Public Domain'), findsNothing);
+      expect(
+        find.text('https://creativecommons.org/licenses/by/3.0/'),
+        findsOneWidget,
+      );
+      expect(find.text('https://mango.blender.org/about/'), findsOneWidget);
+    });
+  }
+
+  testWidgets(
+    'Newly saved catalog credits survive even when matching old defaults',
+    (tester) async {
+      await openOfflineCredits(
+        tester,
+        saveMovie: MovieItem.fromJson({
+          ...trialMovie.toJson(),
+          'licenseType': 'CC0 / Public Domain',
+          'licenseUrl': 'https://creativecommons.org/publicdomain/zero/1.0/',
+        }),
+      );
+      expect(find.text('CC0 / Public Domain'), findsOneWidget);
+      expect(find.textContaining('Blender Foundation'), findsOneWidget);
+    },
+  );
+
+  testWidgets('Legacy Movie remains playable and labels missing credits', (
+    tester,
+  ) async {
+    await openOfflineCredits(tester);
+    expect(find.text('Unavailable offline'), findsNWidgets(4));
+    expect(find.text('Open License'), findsNothing);
+    expect(find.text('Cached Offline'), findsNothing);
+  });
 
   test(
       'LocalSqliteStore persists offline catalog metadata, watch progress, and download records',

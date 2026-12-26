@@ -80,6 +80,26 @@ describe('AIFlix Curator FFmpeg Sanitization Pipeline', () => {
     );
   });
 
+  it('keeps the last video frame when real audio ends early', async () => {
+    const inputPath = path.join(workDir, 'short-audio.mov');
+    await execFileAsync(resolveBinary('ffmpeg'), [
+      '-i', sampleVideoPath, '-f', 'lavfi', '-i', 'sine=duration=1',
+      '-c:v', 'copy', '-c:a', 'mp3', inputPath,
+    ]);
+    for (const fastRemuxIfCompatible of [true, false]) {
+      const outputPath = path.join(workDir, `full-${fastRemuxIfCompatible}.mp4`);
+      const meta = await normalizeVideoToFaststartMp4({
+        inputPath, outputPath, orientation: 'landscape', fastRemuxIfCompatible,
+      });
+      assert.equal(meta.audioCodec, 'aac');
+      const { stdout } = await execFileAsync(resolveBinary('ffprobe'), [
+        '-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=nb_frames',
+        '-of', 'csv=p=0', outputPath,
+      ]);
+      assert.equal(Number(stdout), 48);
+    }
+  });
+
   it('formats WebVTT closed caption files cleanly', () => {
     const vtt = buildWebVtt([
       { startSeconds: 0, endSeconds: 2.5, text: 'Transmission online.' },

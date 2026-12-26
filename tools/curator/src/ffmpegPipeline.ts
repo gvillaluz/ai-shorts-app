@@ -237,13 +237,12 @@ export async function normalizeVideoToFaststartMp4(
   const probedInput = await inspectAndVerifyMedia(options.inputPath);
   const noTimeSlice = !options.startTimeSeconds && !options.maxDurationSeconds;
 
-  // Fast sanitized stream-copy remux for full-length landscape H.264+AAC feature films
+  // Preserve full-length H.264 video even when the audio needs conversion.
   if (
     options.fastRemuxIfCompatible &&
     options.orientation === 'landscape' &&
     noTimeSlice &&
     probedInput.videoCodec === 'h264' &&
-    probedInput.audioCodec === 'aac' &&
     probedInput.hasAudio &&
     probedInput.width <= 1920 &&
     probedInput.height <= 1080 &&
@@ -262,8 +261,11 @@ export async function normalizeVideoToFaststartMp4(
         '-map_metadata',
         '-1',
         '-dn',
-        '-c',
+        '-c:v',
         'copy',
+        ...(probedInput.audioCodec === 'aac'
+          ? ['-c:a', 'copy']
+          : ['-c:a', 'aac', '-b:a', '128k']),
         '-movflags',
         '+faststart',
         options.outputPath,
@@ -311,7 +313,8 @@ export async function normalizeVideoToFaststartMp4(
     'aac',
     '-b:a',
     '128k',
-    '-shortest',
+    // Only synthesized silence is infinite. Real audio can end before the credits.
+    ...(probedInput.hasAudio ? [] : ['-shortest']),
     '-movflags',
     '+faststart',
     options.outputPath,

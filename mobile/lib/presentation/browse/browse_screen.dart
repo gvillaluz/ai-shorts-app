@@ -590,14 +590,7 @@ class _MovieLandscapeCard extends StatelessWidget {
                   ),
                   IconButton(
                     tooltip: 'Info & License Credits',
-                    onPressed: () => CreditsInfoSheet.show(
-                      context,
-                      title: movie.title,
-                      synopsis: movie.synopsis,
-                      genres: movie.genres,
-                      releaseYear: movie.releaseYear,
-                      attribution: movie.attribution,
-                    ),
+                    onPressed: () => CreditsInfoSheet.showMovie(context, movie),
                     icon: const Icon(Icons.info_outline_rounded,
                         color: CinemaColors.textSecondary),
                   ),

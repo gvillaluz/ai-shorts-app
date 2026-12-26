@@ -1,5 +1,4 @@
 import 'dart:math';
-import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../domain/interfaces/i_settings_repository.dart';
 import '../domain/models/local_models.dart';

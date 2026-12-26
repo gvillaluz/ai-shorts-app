@@ -9,6 +9,7 @@ import '../downloads/settings_screen.dart';
 import '../players/movie_watch_screen.dart';
 import '../players/series_watch_screen.dart';
 import '../state/app_controller.dart';
+import '../widgets/credits_info_sheet.dart';
 
 class DownloadsScreen extends StatelessWidget {
   final AppController controller;
@@ -21,44 +22,11 @@ class DownloadsScreen extends StatelessWidget {
   ) async {
     try {
       if (rec.targetKind == MediaTargetKind.movie) {
-        final cachedMovies = await controller.localStore.listCachedMovies();
-        MovieItem? match;
-        for (final m in cachedMovies) {
-          if (m.id == rec.targetId) {
-            match = m;
-            break;
-          }
-        }
-        match ??= MovieItem(
-          id: rec.targetId,
-          slug: rec.targetId,
-          title: rec.title,
-          synopsis: 'Saved offline inside AIFlix.',
-          genres: const ['Offline'],
-          releaseYear: 2025,
-          durationSeconds: rec.durationSeconds,
-          posterUrl: '',
-          backdropUrl: '',
-          localPosterPath: rec.localPosterPath,
-          hasSubtitles: rec.localSubtitlePath != null,
-          width: 1920,
-          height: 1080,
-          sizeBytes: rec.totalBytes,
-          featured: false,
-          attribution: const AttributionInfo(
-            licenseType: 'Open License',
-            licenseUrl: '',
-            creatorCredit: 'Cached Offline',
-            sourceUrl: '',
-          ),
-        );
-        if (!context.mounted) return;
+        final match = rec.offlineMovie;
         await Navigator.of(context).push(
           MaterialPageRoute<void>(
-            builder: (_) => MovieWatchScreen(
-              controller: controller,
-              movie: match!,
-            ),
+            builder: (_) =>
+                MovieWatchScreen(controller: controller, movie: match),
           ),
         );
       } else {
@@ -94,6 +62,11 @@ class DownloadsScreen extends StatelessWidget {
   ) async {
     try {
       if (item.targetKind == MediaTargetKind.movie) {
+        final download = controller.downloadManager.getRecord(item.targetId);
+        if (download != null && download.isReadyOffline) {
+          await _playDownloadedRecord(context, download);
+          return;
+        }
         final movies = controller.catalog.movies;
         MovieItem? movie;
         for (final m in movies) {
@@ -400,6 +373,12 @@ class DownloadsScreen extends StatelessWidget {
                               : CinemaColors.textSecondary,
                         ),
                       ),
+                      if (rec.isReadyOffline && rec.targetKind == MediaTargetKind.movie)
+                        TextButton(
+                          onPressed: () =>
+                              CreditsInfoSheet.showMovie(context, rec.offlineMovie),
+                          child: const Text('Info & Credits'),
+                        ),
                       if (rec.state == DownloadState.downloading ||
                           rec.state == DownloadState.paused) ...[
                         const SizedBox(height: 6),
