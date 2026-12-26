@@ -7,7 +7,6 @@ import 'package:aiflix/domain/interfaces/i_settings_repository.dart';
 import 'package:aiflix/domain/models/catalog_models.dart';
 import 'package:aiflix/domain/models/local_models.dart';
 import 'package:aiflix/presentation/state/app_controller.dart';
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';

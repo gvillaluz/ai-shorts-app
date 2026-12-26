@@ -67,9 +67,10 @@ export function createDevMediaRoutes(mediaRootDir: string, signingSecret: string
     const rangeHeader = c.req.header('Range');
 
     if (rangeHeader && rangeHeader.startsWith('bytes=')) {
-      const [startStr, endStr] = rangeHeader.replace('bytes=', '').split('-');
-      const start = Number(startStr);
-      const end = endStr ? Math.min(totalSize - 1, Number(endStr)) : totalSize - 1;
+      const match = /^bytes=(\d*)-(\d*)$/.exec(rangeHeader);
+      const [, first, last] = match ?? [];
+      const start = first ? Number(first) : Math.max(0, totalSize - Number(last));
+      const end = first && last ? Math.min(totalSize - 1, Number(last)) : totalSize - 1;
 
       if (!Number.isFinite(start) || !Number.isFinite(end) || start < 0 || start > end || start >= totalSize) {
         return c.text('Requested Range Not Satisfiable', 416, {

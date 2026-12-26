@@ -1,0 +1,19 @@
+{
+  "series": [],
+  "movies": [
+    {
+      "slug": "tears-of-steel",
+      "title": "Tears of Steel",
+      "synopsis": "In a ruined Amsterdam, Thom gets one more chance to replay the breakup that set a robot war in motion.",
+      "genres": ["Sci-Fi", "Drama"],
+      "releaseYear": 2012,
+      "featured": true,
+      "licenseType": "CC BY 3.0 (transcoded, English SRT converted to WebVTT)",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "creatorCredit": "Tears of Steel © Blender Foundation | www.tearsofsteel.org",
+      "sourceUrl": "https://mango.blender.org/about/",
+      "sourceVideoUrlOrPath": "https://download.blender.org/demo/movies/ToS/tears_of_steel_720p.mov",
+      "sourceSubtitleUrlOrPath": "https://download.blender.org/demo/movies/ToS/subtitles/TOS-en.srt"
+    }
+  ]
+}
