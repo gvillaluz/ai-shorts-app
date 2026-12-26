@@ -2,7 +2,7 @@
 
 [Issue #5](https://github.com/gvillaluz/ai-shorts-app/issues/5) · 2026-12-26 · Times in UTC+08:00
 
-**Partial pass.** The saved Movie and attribution worked after a cold start with the service stopped and the port mapping removed. The revised trial requires Wi-Fi to stay on for wireless debugging while the API is stopped. Full disconnection is untested and outside scope. The device session supplied images and text only, so dialogue clarity and lip sync still require a listener.
+**Pass within the revised scope.** The saved Movie and attribution worked after a cold start with the service stopped and the port mapping removed. The revised trial requires Wi-Fi to stay on for wireless debugging while the API is stopped. Full disconnection is untested and outside scope. The device session supplied images and text only. The user separately [confirmed](movie-trial-report.md#listener-confirmation) clear dialogue and lip sync during saved playback on V2529.
 
 ## Review retest on V2529, Android 16
 
@@ -23,7 +23,7 @@ I installed the debug APK over the existing AIFlix package (`com.aiflix.app.aifl
 | 12:31:28–12:31:57 | Relaunch with no trial service or fresh ticket | Closed AIFlix and confirmed no process remained. Removed phone 8787 → host 18787, stopped the API and verified no listener. Launched directly into the app and selected Downloads without tapping Refresh Feed. One item showed “Ready Offline · 12:14 · 349.3 MB”. | Pass with Wi-Fi on |
 | 12:32:04–12:32:13 | Read all attribution from Downloads | Info & Credits visibly showed “Tears of Steel © Blender Foundation \| www.tearsofsteel.org”, “CC BY 3.0 (transcoded, English SRT converted to WebVTT)”, `https://creativecommons.org/licenses/by/3.0/` and `https://mango.blender.org/about/`. Both destinations were readable without opening a browser. | Pass |
 | 12:32:27–12:34:38 | Play Offline, seek both ways and toggle English captions | The player showed OFFLINE PLAYBACK. From 02:19 I sought back to 00:24, switched CC off and on and saw the opening cue disappear and return. Forward seeks showed the expected breakup replay at 06:23 and resolution cues at 08:38 and 08:55. | Pass at sampled positions |
-| 12:32–12:38 | Hear dialogue and verify lip sync | Caption timing and moving pictures were observable. Speaker output was unavailable. | Blocked |
+| 12:32–12:38 | Hear dialogue and verify lip sync | Caption timing and moving pictures were observable. Speaker output was unavailable. | Confirmed separately by the listener for saved playback overall |
 
 ## Ending comparison
 
@@ -41,7 +41,7 @@ I compared 15 nonblack screen samples to the source-matched trial MP4 from 08:30
 
 ## Cleanup
 
-At 12:38–12:39 Downloads still showed the new Movie ready offline alongside the original watch history. I left the saved copy in place. Settings confirmed the unchanged URL `http://127.0.0.1:8787`, Wi-Fi Only and default captions enabled. Connectivity stayed unchanged. The reverse list was empty again and port 18787 had no listener. No new substantial defect surfaced. Keep #5 open for dialogue clarity and lip sync.
+At 12:38–12:39 Downloads still showed the new Movie ready offline alongside the original watch history. I left the saved copy in place. Settings confirmed the unchanged URL `http://127.0.0.1:8787`, Wi-Fi Only and default captions enabled. Connectivity stayed unchanged. The reverse list was empty again and port 18787 had no listener. No new substantial defect surfaced.
 
 ## Host checks
 
