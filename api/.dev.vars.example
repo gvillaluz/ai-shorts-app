@@ -1,0 +1,4 @@
+# Copy to .dev.vars when running `npx wrangler dev` with Backblaze B2
+B2_KEY_ID=your_backblaze_b2_key_id
+B2_APPLICATION_KEY=your_backblaze_b2_application_key
+CURATOR_ADMIN_TOKEN=generate_a_strong_random_secret_here

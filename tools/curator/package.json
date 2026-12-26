@@ -1,0 +1,11 @@
+{
+  "name": "aiflix-curator",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "ingest": "node src/cli.ts",
+    "seed": "node src/seed.ts",
+    "test": "node --test tests/curator.test.ts"
+  }
+}

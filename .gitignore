@@ -1,0 +1,42 @@
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+**/.dev.vars
+!**/.dev.vars.example
+
+# Local dev databases & ingested local media
+api/.local-data/
+api/.local-media/
+api/.wrangler/
+tools/curator/.bin/
+tools/curator/.cache/
+tools/curator/.work/
+
+# Build outputs
+dist/
+**/dist/
+build/
+
+# Flutter
+mobile/.dart_tool/
+mobile/.flutter-plugins
+mobile/.flutter-plugins-dependencies
+mobile/.packages
+mobile/build/
+mobile/ios/Pods/
+mobile/ios/.symlinks/
+mobile/android/.gradle/
+mobile/android/local.properties
+mobile/android/app/debug/
+mobile/android/app/profile/
+mobile/android/app/release/
+
+# Logs & OS
+*.log
+.DS_Store
+Thumbs.db

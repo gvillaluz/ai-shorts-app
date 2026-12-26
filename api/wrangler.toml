@@ -1,0 +1,23 @@
+name = "aiflix-api"
+main = "src/index.ts"
+compatibility_date = "2025-03-01"
+
+[vars]
+STORAGE_MODE = "b2"
+DAILY_TICKET_LIMIT = "300"
+PRESIGNED_TTL_SECONDS = "7200"
+B2_REGION = "us-west-004"
+B2_ENDPOINT = "https://s3.us-west-004.backblazeb2.com"
+B2_BUCKET = "aiflix-private-media"
+
+# Create your free D1 database with: npx wrangler d1 create aiflix-db
+# Then paste the returned database_id below.
+[[d1_databases]]
+binding = "DB"
+database_name = "aiflix-db"
+database_id = "00000000-0000-0000-0000-000000000000"
+
+# Set secrets via CLI (never commit secrets):
+# npx wrangler secret put B2_KEY_ID
+# npx wrangler secret put B2_APPLICATION_KEY
+# npx wrangler secret put CURATOR_ADMIN_TOKEN

@@ -1,0 +1,339 @@
+{
+  "series": [
+    {
+      "slug": "billionaires-secret-vigilante",
+      "title": "The Billionaire's Secret Vigilante",
+      "synopsis": "When overworked secretary Abigail stumbles into billionaire tech mogul Mr. B's private vault, she discovers her arrogant CEO boss is secretly a masked vigilante—just as ruthless crime lord Targus targets her to break him.",
+      "genres": ["Romance", "Billionaire", "Drama", "Action"],
+      "releaseYear": 2025,
+      "featured": true,
+      "licenseType": "Open Machine Cinema Release (Internet Archive)",
+      "licenseUrl": "https://archive.org/details/the-pirate-cinema-manifesto",
+      "creatorCredit": "Hooroo Jackson (Machine Cinema)",
+      "sourceUrl": "https://archive.org/details/my-boyfriend-is-a-superhero-abigail-a",
+      "episodes": [
+        {
+          "episodeNumber": 1,
+          "title": "Episode 1: The CEO's Midnight Secret",
+          "synopsis": "Behind billionaire Mr. B's cold corporate facade lies a dangerous double life—and secretary Abigail just walked right into the crossfire.",
+          "sourceVideoUrlOrPath": "https://archive.org/download/my-boyfriend-is-a-superhero-abigail-a/My%20Boyfriend%20is%20a%20Superhero%21%3F%20%28Abigail%20A%29.ia.mp4",
+          "startTimeSeconds": 30,
+          "maxDurationSeconds": 72,
+          "subtitles": [
+            { "startSeconds": 0.5, "endSeconds": 6.5, "text": "All in a day's work—working late for tech billionaire Mr. B." },
+            { "startSeconds": 7.0, "endSeconds": 14.0, "text": "Be mindful of the new thrusters... and be back before anyone suspects." },
+            { "startSeconds": 14.5, "endSeconds": 22.0, "text": "Until ruthless syndicate boss Targus set his sights on everything Mr. B built." }
+          ]
+        },
+        {
+          "episodeNumber": 2,
+          "title": "Episode 2: Caught Inside the Penthouse",
+          "synopsis": "Abigail confronts the impossible truth inside her boss's penthouse headquarters as sparks fly between duty and forbidden attraction.",
+          "sourceVideoUrlOrPath": "https://archive.org/download/my-boyfriend-is-a-superhero-abigail-a/My%20Boyfriend%20is%20a%20Superhero%21%3F%20%28Abigail%20A%29.ia.mp4",
+          "startTimeSeconds": 540,
+          "maxDurationSeconds": 72,
+          "subtitles": [
+            { "startSeconds": 0.5, "endSeconds": 8.0, "text": "Every alibi at the office was a cover for what happens after midnight." }
+          ]
+        },
+        {
+          "episodeNumber": 3,
+          "title": "Episode 3: Targus Sets the Trap",
+          "synopsis": "Discovering the billionaire's one weakness, Targus launches a ruthless ambush that forces Abigail to risk everything.",
+          "sourceVideoUrlOrPath": "https://archive.org/download/my-boyfriend-is-a-superhero-abigail-a/My%20Boyfriend%20is%20a%20Superhero%21%3F%20%28Abigail%20A%29.ia.mp4",
+          "startTimeSeconds": 1560,
+          "maxDurationSeconds": 72,
+          "subtitles": [
+            { "startSeconds": 0.5, "endSeconds": 8.0, "text": "When your enemy learns who you love, the whole city becomes a trap." }
+          ]
+        },
+        {
+          "episodeNumber": 4,
+          "title": "Episode 4: Unmasked for Her (Finale)",
+          "synopsis": "With masks shattered and lives on the line, Abigail and her billionaire vigilante face Targus in a final reckoning.",
+          "sourceVideoUrlOrPath": "https://archive.org/download/my-boyfriend-is-a-superhero-abigail-a/My%20Boyfriend%20is%20a%20Superhero%21%3F%20%28Abigail%20A%29.ia.mp4",
+          "startTimeSeconds": 3120,
+          "maxDurationSeconds": 75,
+          "subtitles": [
+            { "startSeconds": 0.5, "endSeconds": 8.5, "text": "No more disguises. Tonight the truth decides everything." }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "vampires-verdict-dread-club",
+      "title": "Vampire's Verdict: Betrayal at Dread Club",
+      "synopsis": "Sophomore Betty Gray's forbidden romance with Duchamps De Ve—the enigmatic heir leading Bone Cove College's banned occult society—explodes into scandal when a sworn family rival accuses him of being a vampire in open court.",
+      "genres": ["Romance", "Revenge", "Supernatural", "Thriller"],
+      "releaseYear": 2024,
+      "featured": true,
+      "licenseType": "Open Machine Cinema Release (Internet Archive)",
+      "licenseUrl": "https://archive.org/details/the-pirate-cinema-manifesto",
+      "creatorCredit": "Hooroo Jackson (Machine Cinema)",
+      "sourceUrl": "https://archive.org/details/dread-club-vampires-verdict-2024",
+      "sourceSubtitleUrlOrPath": "https://archive.org/download/dread-club-vampires-verdict-2024/DreadClub%20-%20Vampire%27s%20Verdict%20Subtitles.srt",
+      "episodes": [
+        {
+          "episodeNumber": 1,
+          "title": "Episode 1: Blood Feud of Two Families",
+          "synopsis": "An ancient curse between the feuding De Ve and Dravidian bloodlines awakens again at Bone Cove College when Betty meets Duchamps.",
+          "sourceVideoUrlOrPath": "https://archive.org/download/dread-club-vampires-verdict-2024/DreadClub%20-%20Vampire%27s%20Verdict%20%282024%29.ia.mp4",
+          "startTimeSeconds": 5,
+          "maxDurationSeconds": 72
+        },
+        {
+          "episodeNumber": 2,
+          "title": "Episode 2: Whispers on Campus",
+          "synopsis": "Jealous rivals and cruel campus rumors close in around Betty as her secret bond with the leader of Dread Club deepens.",
+          "sourceVideoUrlOrPath": "https://archive.org/download/dread-club-vampires-verdict-2024/DreadClub%20-%20Vampire%27s%20Verdict%20%282024%29.ia.mp4",
+          "startTimeSeconds": 478,
+          "maxDurationSeconds": 72
+        },
+        {
+          "episodeNumber": 3,
+          "title": "Episode 3: Branded a Monster",
+          "synopsis": "A calculated betrayal drags Duchamps into chains as prosecutors vow to expose him before the entire city as a blood-drinking predator.",
+          "sourceVideoUrlOrPath": "https://archive.org/download/dread-club-vampires-verdict-2024/DreadClub%20-%20Vampire%27s%20Verdict%20%282024%29.ia.mp4",
+          "startTimeSeconds": 1500,
+          "maxDurationSeconds": 72
+        },
+        {
+          "episodeNumber": 4,
+          "title": "Episode 4: The Courtroom Verdict (Finale)",
+          "synopsis": "Facing mobs outside and perjury on the witness stand, Betty races to reveal the real conspirator before the gavel falls.",
+          "sourceVideoUrlOrPath": "https://archive.org/download/dread-club-vampires-verdict-2024/DreadClub%20-%20Vampire%27s%20Verdict%20%282024%29.ia.mp4",
+          "startTimeSeconds": 3120,
+          "maxDurationSeconds": 75
+        }
+      ]
+    },
+    {
+      "slug": "scandal-at-the-royal-wedding",
+      "title": "Scandal at the Royal Wedding",
+      "synopsis": "Across three lavish weddings in the Kingdom of Gooseberry, sharp-witted socialite Autumn Watt uncovers the trail of women ruined by beloved nobleman Meijor Donaldson—and strikes a dangerous revenge pact with disgraced tycoon Hopkins Brandy.",
+      "genres": ["Fantasy", "Romance", "Revenge", "Drama"],
+      "releaseYear": 2025,
+      "featured": true,
+      "licenseType": "Open Machine Cinema Release (Internet Archive)",
+      "licenseUrl": "https://archive.org/details/the-pirate-cinema-manifesto",
+      "creatorCredit": "Hooroo Jackson (Machine Cinema)",
+      "sourceUrl": "https://archive.org/details/a-very-long-carriage-ride-2-d",
+      "episodes": [
+        {
+          "episodeNumber": 1,
+          "title": "Episode 1: Gilded Halls & Dirty Secrets",
+          "synopsis": "Beneath the glittering ballrooms of Gooseberry Kingdom, whispers surface of the women destroyed by society's golden bachelor.",
+          "sourceVideoUrlOrPath": "https://archive.org/download/a-very-long-carriage-ride-2-d/A%20Very%20Long%20Carriage%20Ride%20-%202D.ia.mp4",
+          "startTimeSeconds": 30,
+          "maxDurationSeconds": 72,
+          "subtitles": [
+            { "startSeconds": 0.5, "endSeconds": 8.0, "text": "From gilded halls to tavern streets, every noble vow hides a price." }
+          ]
+        },
+        {
+          "episodeNumber": 2,
+          "title": "Episode 2: Bargain with a Ruined Tycoon",
+          "synopsis": "Autumn joins forces with Hopkins Brandy—a former tycoon stripped of his fortune by Donaldson—plotting payback on the road to the wedding.",
+          "sourceVideoUrlOrPath": "https://archive.org/download/a-very-long-carriage-ride-2-d/A%20Very%20Long%20Carriage%20Ride%20-%202D.ia.mp4",
+          "startTimeSeconds": 660,
+          "maxDurationSeconds": 72,
+          "subtitles": [
+            { "startSeconds": 0.5, "endSeconds": 8.0, "text": "An aspiring socialite and a ruined tycoon—bound by one target." }
+          ]
+        },
+        {
+          "episodeNumber": 3,
+          "title": "Episode 3: Crooked Lawyers & Forbidden Magic",
+          "synopsis": "Hired gunmen, crooked magistrates, and uncanny magic threaten to silence Autumn's witnesses before the carriage reaches the cathedral.",
+          "sourceVideoUrlOrPath": "https://archive.org/download/a-very-long-carriage-ride-2-d/A%20Very%20Long%20Carriage%20Ride%20-%202D.ia.mp4",
+          "startTimeSeconds": 1860,
+          "maxDurationSeconds": 72,
+          "subtitles": [
+            { "startSeconds": 0.5, "endSeconds": 8.0, "text": "Donaldson bought the courts—so we take the truth straight to his bride." }
+          ]
+        },
+        {
+          "episodeNumber": 4,
+          "title": "Episode 4: Exposed at the Altar (Finale)",
+          "synopsis": "As wedding bells ring across high society, Autumn steps forward to unmask Donaldson—and confront her own conflicted heart.",
+          "sourceVideoUrlOrPath": "https://archive.org/download/a-very-long-carriage-ride-2-d/A%20Very%20Long%20Carriage%20Ride%20-%202D.ia.mp4",
+          "startTimeSeconds": 3600,
+          "maxDurationSeconds": 75,
+          "subtitles": [
+            { "startSeconds": 0.5, "endSeconds": 8.5, "text": "Speak now—or let a liar wear the crown forever." }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "window-seat-web-of-lies",
+      "title": "Window Seat: Web of Lies",
+      "synopsis": "What begins as passive-aggressive scorekeeping with his girlfriend Millie at 30,000 feet unravels into paranoia, a ghost from high school in the back row, and a devastating betrayal that shatters everything.",
+      "genres": ["Thriller", "Mystery", "Drama", "Romance"],
+      "releaseYear": 2023,
+      "featured": true,
+      "licenseType": "Open Machine Cinema Release (Internet Archive)",
+      "licenseUrl": "https://archive.org/details/the-pirate-cinema-manifesto",
+      "creatorCredit": "Hooroo Jackson (Machine Cinema)",
+      "sourceUrl": "https://archive.org/details/window-seat-full-movie-july-23",
+      "sourceSubtitleUrlOrPath": "https://archive.org/download/window-seat-full-movie-july-23/Window%20Seat%20-%20Full%20Movie%20Subtitles.srt",
+      "episodes": [
+        {
+          "episodeNumber": 1,
+          "title": "Episode 1: Boyfriend Points at 30,000 Feet",
+          "synopsis": "Trapped side-by-side in cabin air, sharp jokes about 'boyfriend points' expose the fractures hiding beneath Millie's smile.",
+          "sourceVideoUrlOrPath": "https://archive.org/download/window-seat-full-movie-july-23/Window%20Seat%20-%20Full%20Movie%20%28July%20%2723%29.mp4",
+          "startTimeSeconds": 12,
+          "maxDurationSeconds": 72
+        },
+        {
+          "episodeNumber": 2,
+          "title": "Episode 2: The Stranger in the Back Row",
+          "synopsis": "Someone from the past is watching from the back of the cabin—and nobody's story adds up anymore.",
+          "sourceVideoUrlOrPath": "https://archive.org/download/window-seat-full-movie-july-23/Window%20Seat%20-%20Full%20Movie%20%28July%20%2723%29.mp4",
+          "startTimeSeconds": 718,
+          "maxDurationSeconds": 72
+        },
+        {
+          "episodeNumber": 3,
+          "title": "Episode 3: Millie Twists the Knife",
+          "synopsis": "Behind closed doors, wounded pride turns to anguish when Millie reveals what she has really been keeping from him.",
+          "sourceVideoUrlOrPath": "https://archive.org/download/window-seat-full-movie-july-23/Window%20Seat%20-%20Full%20Movie%20%28July%20%2723%29.mp4",
+          "startTimeSeconds": 1680,
+          "maxDurationSeconds": 72
+        },
+        {
+          "episodeNumber": 4,
+          "title": "Episode 4: Nowhere Left to Land (Finale)",
+          "synopsis": "Illusions strip away in a raw psychological confrontation where neither lover can hide behind polite lies.",
+          "sourceVideoUrlOrPath": "https://archive.org/download/window-seat-full-movie-july-23/Window%20Seat%20-%20Full%20Movie%20%28July%20%2723%29.mp4",
+          "startTimeSeconds": 2760,
+          "maxDurationSeconds": 75
+        }
+      ]
+    },
+    {
+      "slug": "alternative-dimensions-the-vow",
+      "title": "Alternative Dimensions: The Vow",
+      "synopsis": "Haunted by an unspoken vow made the day a 50-megaton blast tore open the sky, a lone woman inside a crimson containment chamber crosses fractured parallel timelines to save the one reality where love survived.",
+      "genres": ["Sci-Fi", "Drama", "Thriller", "Mystery"],
+      "releaseYear": 2026,
+      "featured": false,
+      "licenseType": "Internet Archive Open Access",
+      "licenseUrl": "https://archive.org/details/alt-dim-movie-normalized",
+      "creatorCredit": "Louis Iacoletti",
+      "sourceUrl": "https://archive.org/details/alt-dim-movie-normalized",
+      "episodes": [
+        {
+          "episodeNumber": 1,
+          "title": "Episode 1: A Bomb, a Porch, and a Vow",
+          "synopsis": "As nuclear fire splits the horizon in October 1961, a quiet vow binds two lives across timelines not yet born.",
+          "sourceVideoUrlOrPath": "https://archive.org/download/alt-dim-movie-normalized/AltDimMovieNormalized.mp4",
+          "startTimeSeconds": 120,
+          "maxDurationSeconds": 72,
+          "subtitles": [
+            { "startSeconds": 0.5, "endSeconds": 9.0, "text": "It began with a bomb, a porch, and a vow I couldn't yet name." },
+            { "startSeconds": 10.0, "endSeconds": 19.0, "text": "October 1961—watching the light leave Earth." }
+          ]
+        },
+        {
+          "episodeNumber": 2,
+          "title": "Episode 2: Inside the Red Chamber",
+          "synopsis": "Awakening inside an isolated containment room, she realizes each jump alters the memories of everyone she left behind.",
+          "sourceVideoUrlOrPath": "https://archive.org/download/alt-dim-movie-normalized/AltDimMovieNormalized.mp4",
+          "startTimeSeconds": 780,
+          "maxDurationSeconds": 72,
+          "subtitles": [
+            { "startSeconds": 0.5, "endSeconds": 8.5, "text": "Every jump shifts the world outside the red chamber by a fraction." }
+          ]
+        },
+        {
+          "episodeNumber": 3,
+          "title": "Episode 3: Collision of Two Worlds",
+          "synopsis": "Echoes from parallel earths bleed into one another as handlers try to shut the dimensional bridge down.",
+          "sourceVideoUrlOrPath": "https://archive.org/download/alt-dim-movie-normalized/AltDimMovieNormalized.mp4",
+          "startTimeSeconds": 1920,
+          "maxDurationSeconds": 72,
+          "subtitles": [
+            { "startSeconds": 0.5, "endSeconds": 8.5, "text": "Two timelines cannot occupy the same memory without tearing." }
+          ]
+        },
+        {
+          "episodeNumber": 4,
+          "title": "Episode 4: The Last Timeline Standing (Finale)",
+          "synopsis": "One final crossing decides whether the vow made before the blast was a warning—or the key to coming home.",
+          "sourceVideoUrlOrPath": "https://archive.org/download/alt-dim-movie-normalized/AltDimMovieNormalized.mp4",
+          "startTimeSeconds": 3480,
+          "maxDurationSeconds": 75,
+          "subtitles": [
+            { "startSeconds": 0.5, "endSeconds": 8.5, "text": "Across every dimension, the vow was the one thing that held." }
+          ]
+        }
+      ]
+    }
+  ],
+  "movies": [
+    {
+      "slug": "my-boyfriend-is-a-superhero-movie",
+      "title": "My Boyfriend is a Superhero!?",
+      "synopsis": "AI animated romantic action drama: when a billionaire's hardworking secretary discovers her boss is secretly a masked vigilante superhero, she is thrust into a high-stakes clash of secret identities, romance, and revenge.",
+      "genres": ["Romance", "Billionaire", "Action", "Drama"],
+      "releaseYear": 2025,
+      "featured": true,
+      "licenseType": "Open Machine Cinema Release (Internet Archive)",
+      "licenseUrl": "https://archive.org/details/the-pirate-cinema-manifesto",
+      "creatorCredit": "Hooroo Jackson (Machine Cinema)",
+      "sourceUrl": "https://archive.org/details/my-boyfriend-is-a-superhero-abigail-a",
+      "sourceVideoUrlOrPath": "https://archive.org/download/my-boyfriend-is-a-superhero-abigail-a/My%20Boyfriend%20is%20a%20Superhero%21%3F%20%28Abigail%20A%29.ia.mp4",
+      "startTimeSeconds": 25,
+      "maxDurationSeconds": 720
+    },
+    {
+      "slug": "dread-club-vampires-verdict-movie",
+      "title": "DreadClub: Vampire's Verdict",
+      "synopsis": "AI gothic romance & courtroom drama: Sophomore Betty Gray's romance with Duchamps De Ve, leader of the banned occult society Dread Club, spirals into crisis when a bloodline rival accuses him of vampirism in court.",
+      "genres": ["Romance", "Supernatural", "Thriller", "Revenge"],
+      "releaseYear": 2024,
+      "featured": true,
+      "licenseType": "Open Machine Cinema Release (Internet Archive)",
+      "licenseUrl": "https://archive.org/details/the-pirate-cinema-manifesto",
+      "creatorCredit": "Hooroo Jackson (Machine Cinema)",
+      "sourceUrl": "https://archive.org/details/dread-club-vampires-verdict-2024",
+      "sourceVideoUrlOrPath": "https://archive.org/download/dread-club-vampires-verdict-2024/DreadClub%20-%20Vampire%27s%20Verdict%20%282024%29.ia.mp4",
+      "sourceSubtitleUrlOrPath": "https://archive.org/download/dread-club-vampires-verdict-2024/DreadClub%20-%20Vampire%27s%20Verdict%20Subtitles.srt",
+      "startTimeSeconds": 5,
+      "maxDurationSeconds": 720
+    },
+    {
+      "slug": "strings-four-sisters-movie",
+      "title": "Strings",
+      "synopsis": "Photoreal AI period family & romance drama following four sisters at the turn of the century and the fateful, secret-laden romance between puppeteers Nellie Beaufort and Daniel Brock.",
+      "genres": ["Drama", "Romance", "Family", "Mystery"],
+      "releaseYear": 2026,
+      "featured": true,
+      "licenseType": "Open Machine Cinema Release (Internet Archive)",
+      "licenseUrl": "https://archive.org/details/the-pirate-cinema-manifesto",
+      "creatorCredit": "Hooroo Jackson (Machine Cinema)",
+      "sourceUrl": "https://archive.org/details/strings-2026",
+      "sourceVideoUrlOrPath": "https://archive.org/download/strings-2026/Strings%20%282026%29.mp4",
+      "startTimeSeconds": 35,
+      "maxDurationSeconds": 720
+    },
+    {
+      "slug": "window-seat-full-drama",
+      "title": "Window Seat",
+      "synopsis": "AI psychological relationship drama: an indie black-and-white spiral of wounded pride, suspicion, and romantic betrayal when a seemingly ordinary flight exposes every fault line between a couple.",
+      "genres": ["Drama", "Thriller", "Mystery", "Romance"],
+      "releaseYear": 2023,
+      "featured": true,
+      "licenseType": "Open Machine Cinema Release (Internet Archive)",
+      "licenseUrl": "https://archive.org/details/the-pirate-cinema-manifesto",
+      "creatorCredit": "Hooroo Jackson (Machine Cinema)",
+      "sourceUrl": "https://archive.org/details/window-seat-full-movie-july-23",
+      "sourceVideoUrlOrPath": "https://archive.org/download/window-seat-full-movie-july-23/Window%20Seat%20-%20Full%20Movie%20%28July%20%2723%29.mp4",
+      "sourceSubtitleUrlOrPath": "https://archive.org/download/window-seat-full-movie-july-23/Window%20Seat%20-%20Full%20Movie%20Subtitles.srt",
+      "startTimeSeconds": 10,
+      "maxDurationSeconds": 720
+    }
+  ]
+}
