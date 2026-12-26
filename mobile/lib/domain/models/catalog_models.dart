@@ -13,9 +13,9 @@ class AttributionInfo {
 
   factory AttributionInfo.fromJson(Map<String, dynamic> json) {
     return AttributionInfo(
-      licenseType: (json['licenseType'] as String?) ?? 'CC0 / Public Domain',
+      licenseType: (json['licenseType'] as String?) ?? '',
       licenseUrl: (json['licenseUrl'] as String?) ?? '',
-      creatorCredit: (json['creatorCredit'] as String?) ?? 'Open AI Creator',
+      creatorCredit: (json['creatorCredit'] as String?) ?? '',
       sourceUrl: (json['sourceUrl'] as String?) ?? '',
     );
   }

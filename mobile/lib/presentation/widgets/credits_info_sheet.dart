@@ -43,7 +43,7 @@ class CreditsInfoSheet extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SafeArea(
-      child: Padding(
+      child: SingleChildScrollView(
         padding: const EdgeInsets.fromLTRB(20, 14, 20, 24),
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -75,13 +75,14 @@ class CreditsInfoSheet extends StatelessWidget {
                     ),
                   ),
                 ),
-                Text(
-                  '$releaseYear',
-                  style: const TextStyle(
-                    color: CinemaColors.textMuted,
-                    fontSize: 13,
+                if (releaseYear > 0)
+                  Text(
+                    '$releaseYear',
+                    style: const TextStyle(
+                      color: CinemaColors.textMuted,
+                      fontSize: 13,
+                    ),
                   ),
-                ),
               ],
             ),
             const SizedBox(height: 10),
@@ -123,7 +124,7 @@ class CreditsInfoSheet extends StatelessWidget {
             const Divider(color: CinemaColors.border),
             const SizedBox(height: 10),
             const Text(
-              'CREATOR & OPEN-LICENSE ATTRIBUTION',
+              'CREDITS & LICENSE',
               style: TextStyle(
                 fontSize: 11,
                 fontWeight: FontWeight.w700,
@@ -135,6 +136,10 @@ class CreditsInfoSheet extends StatelessWidget {
             _infoRow('Creator', attribution.creatorCredit),
             const SizedBox(height: 6),
             _infoRow('License', attribution.licenseType),
+            const SizedBox(height: 6),
+            _infoRow('License URL', attribution.licenseUrl),
+            const SizedBox(height: 6),
+            _infoRow('Source', attribution.sourceUrl),
             if (attribution.sourceUrl.isNotEmpty) ...[
               const SizedBox(height: 10),
               OutlinedButton.icon(
@@ -175,7 +180,7 @@ class CreditsInfoSheet extends StatelessWidget {
         ),
         Expanded(
           child: Text(
-            value,
+            value.trim().isEmpty ? 'Unavailable offline' : value,
             style: const TextStyle(
               color: CinemaColors.textPrimary,
               fontSize: 13,
